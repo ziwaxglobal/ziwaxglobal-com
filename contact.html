@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ziwax Global Resources Ltd.</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="image/logo.png" rel="shortcut icon" type="image/x-icon">
+    
+    <!-- Google Fonts: Montserrat & Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+<body>
+
+    <nav class="navbar glass-nav">
+        <div class="logo">
+            <img src="image/logo.png" alt="Ziwax Global Logo">
+        </div>
+        <button class="navbar-toggle" onclick="toggleMenu()">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+        <ul id="nav-menu">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="qualityA.html">Quality Assurance</a></li>
+          <li><a href="contact.html" class="active">Contact</a></li>
+        </ul>
+        <button class="theme-toggle" onclick="toggleTheme()">
+            <i class="fa-solid fa-moon"></i>
+        </button>
+    </nav>
+    
+    <!-- Spacer for fixed navbar -->
+    <div style="height: 100px;"></div>
+
+
+    <section class="contact-wrapper">
+        <div class="contact-content">
+          <div class="contact-description">
+            <h2>Contact ZIWAX</h2>
+            <p>We’re here to answer your questions, discuss opportunities, and support your procurement needs.</p>
+            <ul class="contact-details">
+              <li><i class="fa-solid fa-phone"></i> +234 803 123 4567</li>
+              <li><i class="fa-solid fa-envelope"></i> info@ziwaxglobal.com</li>
+              <li><i class="fa-brands fa-yahoo"></i> ziwaxglobal2@yahoo.com</li>
+              <li><i class="fa-brands fa-google"></i> ziwaxglobalventures@gmail.com</li>
+              <li><i class="fa-solid fa-location-dot"></i> Port Harcourt, Nigeria</li>
+            </ul>
+          </div>
+      
+          <div class="contact-form-container">
+            <h2 class="form-title">Send Us a Message</h2>
+            <form class="contact-form" id="ziwaxContactForm">
+              
+              <div class="form-row">
+                  <div class="form-group">
+                      <label for="name">Full Name *</label>
+                      <input type="text" id="name" name="name" required placeholder="John Doe">
+                  </div>
+                  <div class="form-group">
+                      <label for="company">Company Name</label>
+                      <input type="text" id="company" name="company" placeholder="Your Company Ltd.">
+                  </div>
+              </div>
+
+              <div class="form-row">
+                  <div class="form-group">
+                      <label for="email">Email Address *</label>
+                      <input type="email" id="email" name="email" required placeholder="john@example.com">
+                  </div>
+                  <div class="form-group">
+                      <label for="phone">Phone Number *</label>
+                      <input type="tel" id="phone" name="phone" required placeholder="+234...">
+                  </div>
+              </div>
+
+              <div class="form-row">
+                  <div class="form-group">
+                      <label for="service">Service Interest *</label>
+                      <select id="service" name="service" required>
+                          <option value="" disabled selected>Select a Service...</option>
+                          <option value="Oil & Gas Procurement">Oil & Gas Procurement</option>
+                          <option value="Engineering Solutions">Engineering Solutions</option>
+                          <option value="Electrical Supply">Electrical Supply</option>
+                          <option value="Safety Equipment (PPE)">Safety Equipment (PPE)</option>
+                          <option value="Logistics & Supply Chain">Logistics & Supply Chain</option>
+                          <option value="General Inquiry">General Inquiry</option>
+                      </select>
+                  </div>
+                  <div class="form-group">
+                      <label for="location">Project Location</label>
+                      <input type="text" id="location" name="location" placeholder="e.g., Port Harcourt, Lagos">
+                  </div>
+              </div>
+      
+              <label for="message">Message *</label>
+              <textarea id="message" name="message" rows="6" required placeholder="Tell us about your project requirements..."></textarea>
+      
+              <button type="submit" id="submitBtn">Send Message</button>
+              <p id="formStatus" style="margin-top: 15px; font-weight: 600; display: none;"></p>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <script>
+        document.getElementById('ziwaxContactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const form = this;
+            const btn = document.getElementById('submitBtn');
+            const status = document.getElementById('formStatus');
+            const formData = new FormData(form);
+
+            // UI Loading State
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Sending...';
+            btn.disabled = true;
+            status.style.display = 'none';
+
+            fetch('process_contact.php', {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => response.json())
+            .then(data => {
+                status.style.display = 'block';
+                status.textContent = data.message;
+                
+                if (data.success) {
+                    status.style.color = 'var(--ziwax-green)';
+                    form.reset();
+                } else {
+                    status.style.color = '#ff4d4d';
+                }
+            })
+            .catch(error => {
+                status.style.display = 'block';
+                status.textContent = 'An error occurred. Please try again later.';
+                status.style.color = '#ff4d4d';
+                console.error('Error:', error);
+            })
+            .finally(() => {
+                btn.innerHTML = 'Send Message';
+                btn.disabled = false;
+            });
+        });
+      </script>
+      
+      <footer class="footer">
+        <div class="footer-links">
+          <a href="about.html">About</a>
+          <a href="services.html">Services</a>
+          <a href="qualityA.html">Quality Assurance</a>
+        
+        </div>
+        <p class="footer-note">© 2025 Ziwax Global Resources Ltd. All rights reserved.</p>
+      </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="style.js"></script>
+</body>
+</html>    
